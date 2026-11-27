@@ -1,0 +1,159 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cinema Movie Admin</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 20px;
+  background: #101010;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  background: #202020;
+  padding: 18px;
+  border-radius: 10px;
+  margin-bottom: 25px;
+}
+
+h1 { color: #f5c518; }
+
+.panel {
+  max-width: 550px;
+  margin: auto;
+  background: #202020;
+  padding: 22px;
+  border-radius: 12px;
+}
+
+label {
+  display: block;
+  margin-top: 18px;
+  margin-bottom: 8px;
+}
+
+input, textarea, select {
+  width: 100%;
+  padding: 13px;
+  background: #333;
+  color: white;
+  border: 1px solid #555;
+  border-radius: 7px;
+}
+
+textarea {
+  min-height: 100px;
+}
+
+button {
+  width: 100%;
+  margin-top: 22px;
+  padding: 15px;
+  border: none;
+  border-radius: 8px;
+  background: #f5c518;
+  color: black;
+  font-size: 17px;
+  font-weight: bold;
+}
+
+.preview {
+  max-width: 100%;
+  max-height: 250px;
+  margin-top: 12px;
+  display: none;
+}
+
+#message {
+  color: #f5c518;
+  margin-top: 15px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>🎬 CINEMA MOVIE</h1>
+  <p>Admin Upload Panel</p>
+</header>
+
+<div class="panel">
+  <h2>Upload New Movie</h2>
+
+  <form id="movieForm">
+
+    <label>Movie Name</label>
+    <input type="text" id="movieName"
+    placeholder="Enter movie name" required>
+
+    <label>Movie Description</label>
+    <textarea id="description"
+    placeholder="Enter movie description"></textarea>
+
+    <label>Movie Category</label>
+    <select id="category">
+      <option>Action</option>
+      <option>Adventure</option>
+      <option>Comedy</option>
+      <option>Horror</option>
+      <option>Drama</option>
+      <option>Science Fiction</option>
+    </select>
+
+    <label>Upload Movie Poster</label>
+    <input type="file" id="poster"
+    accept="image/*" required>
+    <img id="posterPreview" class="preview">
+
+    <label>Upload Movie Video</label>
+    <input type="file" id="video"
+    accept="video/*" required>
+
+    <p id="videoInfo"></p>
+
+    <button type="submit">Save Movie</button>
+
+    <p id="message"></p>
+
+  </form>
+</div>
+
+<script>
+const poster = document.getElementById("poster");
+const preview = document.getElementById("posterPreview");
+
+poster.addEventListener("change", function() {
+  const file = this.files[0];
+
+  if (file) {
+    preview.src = URL.createObjectURL(file);
+    preview.style.display = "block";
+  }
+});
+
+document.getElementById("video").addEventListener("change", function() {
+  const file = this.files[0];
+
+  document.getElementById("videoInfo").textContent =
+    file ? "Selected: " + file.name : "";
+});
+
+document.getElementById("movieForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  document.getElementById("message").textContent =
+    "Admin panel ready. Database and video storage connection is still required.";
+});
+</script>
+
+</body>
+</html>
